@@ -12,6 +12,15 @@ export function CartProvider({ children }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  const notify = useCallback((message) => setNotice(message), []);
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timeout = window.setTimeout(() => setNotice(''), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [notice]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -41,16 +50,18 @@ export function CartProvider({ children }) {
       setError('');
       return true;
     } catch (requestError) {
-      setError(
+      const message = (
         Object.values(requestError.response?.data?.errors || {})[0]?.[0]
         || requestError.response?.data?.message
-        || 'Une erreur est survenue pendant la mise à jour du panier.',
+        || 'Une erreur est survenue pendant la mise à jour du panier.'
       );
+      setError(message);
+      if (requestError.response?.data?.stock_unavailable) notify(message);
       return false;
     } finally {
       setPending(false);
     }
-  }, []);
+  }, [notify]);
 
   const addProduct = useCallback((productId, variantId = null) => (
     mutate(() => api.post('/cart/items', { product_id: productId, variant_id: variantId }))
@@ -77,6 +88,7 @@ export function CartProvider({ children }) {
     loading,
     pending,
     error,
+    notify,
     open,
     setOpen,
     addProduct,
@@ -85,11 +97,20 @@ export function CartProvider({ children }) {
     chooseVariant,
     checkout,
     refresh,
-  }), [cart, loading, pending, error, open, addProduct, removeItem, updateQuantity, chooseVariant, checkout, refresh]);
+  }), [cart, loading, pending, error, notify, open, addProduct, removeItem, updateQuantity, chooseVariant, checkout, refresh]);
 
   return (
     <CartContext.Provider value={value}>
       {children}
+      {notice && (
+        <div role="alert" aria-live="assertive" className="fixed bottom-24 left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-start gap-3 border border-red-200 bg-white px-5 py-4 text-sm text-red-800 shadow-xl">
+          <i className="fa-solid fa-circle-exclamation mt-0.5 text-red-600" aria-hidden="true" />
+          <p className="flex-1">{notice}</p>
+          <button type="button" onClick={() => setNotice('')} aria-label="Fermer l’alerte" className="text-red-700 hover:text-red-900">
+            <i className="fa-solid fa-xmark" />
+          </button>
+        </div>
+      )}
       <CartDrawer />
     </CartContext.Provider>
   );

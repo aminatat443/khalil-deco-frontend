@@ -5,6 +5,7 @@ import StoreAssistant from '../components/StoreAssistant.jsx';
 import StoreFooter from '../components/StoreFooter.jsx';
 import StoreHeader from '../components/StoreHeader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 
 const money = (value) => new Intl.NumberFormat('fr-FR').format(Number(value || 0));
 const initialForm = {
@@ -30,6 +31,7 @@ const firstError = (error) => Object.values(error.response?.data?.errors || {})[
 
 export default function CheckoutPage() {
   const { user } = useAuth();
+  const { notify } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
@@ -215,7 +217,9 @@ export default function CheckoutPage() {
         navigate('/commande/confirmation', { replace: true, state: { receipt: result.order } });
       }
     } catch (requestError) {
-      setError(firstError(requestError));
+      const message = firstError(requestError);
+      setError(message);
+      if (requestError.response?.data?.stock_unavailable) notify(message);
       const errors = requestError.response?.data?.errors || {};
       if (errors.customer_name || errors.customer_phone || errors.customer_email) setStep(1);
       else if (errors.delivery_region || errors.delivery_city || errors.delivery_id) setStep(2);

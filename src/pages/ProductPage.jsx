@@ -18,7 +18,7 @@ const ratingLabels = ['', 'Décevant', 'Moyen', 'Bien', 'Très bien', 'Excellent
 export default function ProductPage() {
   const { slug } = useParams();
   const { user } = useAuth();
-  const { addProduct, setOpen: setCartOpen } = useCart();
+  const { addProduct, notify, setOpen: setCartOpen } = useCart();
   const { isFavorite, toggle } = useFavorites();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -113,6 +113,12 @@ export default function ProductPage() {
       ? selectedVariant.stock
       : null;
 
+  useEffect(() => {
+    if (backendReady && product && !hasStock) {
+      notify(`Le stock de ${product.name} est épuisé.`);
+    }
+  }, [backendReady, product?.id, product?.name, hasStock, selectedVariant?.id, notify]);
+
   const activeImages = useMemo(() => {
     if (!product) return [];
     if (selectedVariant?.images?.length) return selectedVariant.images;
@@ -151,9 +157,9 @@ export default function ProductPage() {
   const addToCart = async () => {
     if (!backendReady) return;
     setAdding(true);
-    await addProduct(product.id, selectedVariant?.id ?? null);
+    const added = await addProduct(product.id, selectedVariant?.id ?? null);
     setAdding(false);
-    setCartOpen(true);
+    if (added) setCartOpen(true);
   };
 
   const refreshAfterReview = async () => {

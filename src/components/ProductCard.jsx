@@ -45,8 +45,7 @@ export default function ProductCard({ product }) {
             event.preventDefault();
             event.stopPropagation();
             if (user?.isStaff) return;
-            await addProduct(product.id);
-            setOpen(true);
+            if (await addProduct(product.id)) setOpen(true);
           }}
           disabled={pending || user?.isStaff}
           className="absolute inset-x-0 bottom-0 z-10 flex translate-y-0 items-center justify-center gap-1.5 bg-primary px-1 py-2.5 text-[10px] font-semibold uppercase leading-tight tracking-[0.02em] text-white transition hover:bg-primary-shade disabled:opacity-70 sm:py-3 sm:text-xs sm:tracking-[0.08em] lg:translate-y-full lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
