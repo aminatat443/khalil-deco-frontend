@@ -206,35 +206,37 @@ export default function StoreHeader({ navigation = [] }) {
           </div>
         </div>
       )}
-      {favoritesOpen && (
-        <div className="fixed inset-0 z-[60]">
-          <button type="button" onClick={() => setFavoritesOpen(false)} aria-label="Fermer les favoris" className="absolute inset-0 bg-secondary-shade/30" />
-          <aside className="absolute inset-y-[5%] right-0 flex w-[90%] max-w-md flex-col overflow-hidden bg-white shadow-2xl lg:inset-y-0 lg:w-full">
-            <div className="flex items-center justify-between border-b border-secondary-shade/10 px-5 py-5 sm:px-8 sm:py-6">
-              <h2 className="font-display text-xl italic text-secondary-shade sm:text-2xl">Mes favoris</h2>
-              <button type="button" onClick={() => setFavoritesOpen(false)} className="text-secondary-shade transition hover:text-primary" aria-label="Fermer"><i className="fa-solid fa-xmark text-lg" /></button>
-            </div>
-            <div className="flex-1 overflow-y-auto px-5 sm:px-8">
-              {favorites.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center py-24 text-center">
-                  <i className="fa-regular fa-heart mb-4 text-2xl text-secondary-shade/20" />
-                  <p className="text-sm text-grey">Aucun favori pour le moment.</p>
+      <div
+        aria-hidden={!favoritesOpen}
+        inert={!favoritesOpen}
+        className={`fixed inset-0 z-[60] transition-opacity ease-out ${favoritesOpen ? 'duration-300 opacity-100' : 'pointer-events-none duration-200 opacity-0'}`}
+      >
+        <button type="button" onClick={() => setFavoritesOpen(false)} aria-label="Fermer les favoris" className={`absolute inset-0 bg-secondary-shade/30 transition-opacity ease-out ${favoritesOpen ? 'duration-300 opacity-100' : 'duration-200 opacity-0'}`} />
+        <aside className={`absolute inset-y-[5%] right-0 flex w-[90%] max-w-md flex-col overflow-hidden bg-white shadow-2xl transition-transform ease-out lg:inset-y-0 lg:w-full ${favoritesOpen ? 'duration-300 translate-x-0' : 'duration-250 translate-x-full'}`}>
+          <div className="flex items-center justify-between border-b border-secondary-shade/10 px-5 py-5 sm:px-8 sm:py-6">
+            <h2 className="font-display text-xl italic text-secondary-shade sm:text-2xl">Mes favoris</h2>
+            <button type="button" onClick={() => setFavoritesOpen(false)} className="text-secondary-shade transition hover:text-primary" aria-label="Fermer"><i className="fa-solid fa-xmark text-lg" /></button>
+          </div>
+          <div className="flex-1 overflow-y-auto px-5 sm:px-8">
+            {favorites.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center py-24 text-center">
+                <i className="fa-regular fa-heart mb-4 text-2xl text-secondary-shade/20" />
+                <p className="text-sm text-grey">Aucun favori pour le moment.</p>
+              </div>
+            ) : favorites.map((item) => (
+              <div key={item.id} className="flex items-center gap-3 border-b border-secondary-shade/10 py-4 sm:gap-4 sm:py-5">
+                <a href={item.url} className="h-20 w-16 shrink-0 overflow-hidden bg-grey-tint sm:h-24 sm:w-20"><img src={item.image} alt={item.name} className="h-full w-full object-cover" /></a>
+                <div className="min-w-0 flex-1">
+                  <a href={item.url} className="text-xs font-medium text-secondary-shade hover:text-primary sm:text-sm">{item.name}</a>
+                  <p className="mt-1 whitespace-nowrap text-[11px] text-grey sm:text-xs">{money(item.price)} FCFA</p>
                 </div>
-              ) : favorites.map((item) => (
-                <div key={item.id} className="flex items-center gap-3 border-b border-secondary-shade/10 py-4 sm:gap-4 sm:py-5">
-                  <a href={item.url} className="h-20 w-16 shrink-0 overflow-hidden bg-grey-tint sm:h-24 sm:w-20"><img src={item.image} alt={item.name} className="h-full w-full object-cover" /></a>
-                  <div className="min-w-0 flex-1">
-                    <a href={item.url} className="text-xs font-medium text-secondary-shade hover:text-primary sm:text-sm">{item.name}</a>
-                    <p className="mt-1 whitespace-nowrap text-[11px] text-grey sm:text-xs">{money(item.price)} FCFA</p>
-                  </div>
-                  <button type="button" onClick={() => remove(item.id)} className="shrink-0 text-secondary-shade/40 transition hover:text-primary" aria-label="Retirer des favoris"><i className="fa-solid fa-xmark" /></button>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
-      )}
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
+                <button type="button" onClick={() => remove(item.id)} className="shrink-0 text-secondary-shade/40 transition hover:text-primary" aria-label="Retirer des favoris"><i className="fa-solid fa-xmark" /></button>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </header>
   );
 }

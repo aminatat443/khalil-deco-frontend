@@ -73,7 +73,7 @@ export default function StoreAssistant({ phone }) {
   };
 
   return (
-    <div onClick={() => setMenuOpen(false)} className="fixed bottom-6 right-6 z-[80]">
+    <div onClick={() => setMenuOpen(false)} className="fixed bottom-20 right-6 z-[80]">
       {menuOpen && (
         <div onClick={(event) => event.stopPropagation()} className="absolute bottom-[4.5rem] right-0 flex flex-col items-end gap-3">
           <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="group flex items-center gap-3">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import api, { backendUrl } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
-export default function AuthModal({ onClose }) {
+export default function AuthModal({ open = false, onClose }) {
   const { login, loginWithToken } = useAuth();
   const [mode, setMode] = useState('login');
   const [loading, setLoading] = useState(false);
@@ -15,6 +15,15 @@ export default function AuthModal({ onClose }) {
   const googlePopupPoll = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (open) {
+      setMode('login');
+      setError('');
+      setSuccess('');
+      setUnverifiedEmail('');
+    }
+  }, [open]);
 
   useEffect(() => {
     const handleGoogleMessage = (event) => {
@@ -129,9 +138,23 @@ export default function AuthModal({ onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-6">
-      <button type="button" onClick={onClose} aria-label="Fermer la fenêtre de connexion" className="absolute inset-0 bg-secondary-shade/40" />
-      <section role="dialog" aria-modal="true" aria-labelledby="auth-title" className="relative max-h-[90vh] w-full max-w-md overflow-y-auto bg-white px-7 py-9 sm:px-10 sm:py-10">
+    <div
+      aria-hidden={!open}
+      inert={!open}
+      className={`fixed inset-0 z-[70] flex items-center justify-center p-6 transition-opacity ease-out ${open ? 'opacity-100 duration-250' : 'pointer-events-none opacity-0 duration-150'}`}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Fermer la fenêtre de connexion"
+        className={`absolute inset-0 bg-secondary-shade/40 transition-opacity ease-out ${open ? 'opacity-100 duration-250' : 'opacity-0 duration-150'}`}
+      />
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-title"
+        className={`relative max-h-[90vh] w-full max-w-md overflow-y-auto bg-white px-7 py-9 transition-[opacity,transform] ease-out sm:px-10 sm:py-10 ${open ? 'scale-100 opacity-100 duration-250' : 'scale-95 opacity-0 duration-150'}`}
+      >
         <button type="button" onClick={onClose} className="absolute right-6 top-6 text-secondary-shade transition hover:text-primary" aria-label="Fermer"><i className="fa-solid fa-xmark" /></button>
         <h2 id="auth-title" className="font-display text-2xl italic text-secondary-shade sm:text-3xl">{mode === 'login' ? 'Connexion' : 'Créer un compte'}</h2>
         <p className="mt-2 text-sm text-grey">{mode === 'login' ? 'Accédez à votre compte Khalil Déco.' : 'Rejoignez Khalil Déco.'}</p>
@@ -139,7 +162,10 @@ export default function AuthModal({ onClose }) {
         {mode === 'login' && (
           <>
             <button type="button" onClick={openGoogleAuth} disabled={googleLoading} className="mt-8 flex w-full items-center justify-center gap-3 border border-secondary-shade/20 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-secondary-shade transition hover:border-secondary-shade disabled:opacity-50">
-              <i className="fa-brands fa-google" />{googleLoading ? 'Connexion avec Google…' : 'Continuer avec Google'}
+              {googleLoading
+                ? <i className="fa-solid fa-circle-notch fa-spin text-sm" />
+                : <GoogleLogo />}
+              {googleLoading ? 'Connexion avec Google…' : 'Continuer avec Google'}
             </button>
             <div className="my-6 flex items-center gap-4"><div className="h-px flex-1 bg-secondary-shade/10" /><span className="text-[10px] uppercase tracking-[0.15em] text-grey">ou</span><div className="h-px flex-1 bg-secondary-shade/10" /></div>
           </>
@@ -195,5 +221,16 @@ export default function AuthModal({ onClose }) {
         </p>
       </section>
     </div>
+  );
+}
+
+function GoogleLogo() {
+  return (
+    <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
+      <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+      <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" />
+      <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
+    </svg>
   );
 }

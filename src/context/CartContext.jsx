@@ -105,8 +105,6 @@ function CartDrawer() {
   const { cart, error, loading, open, pending, setOpen, removeItem, chooseVariant, checkout } = useCart();
   const [selections, setSelections] = useState({});
 
-  if (!open) return null;
-
   const itemKey = (item) => `${item.product_id}:${item.variant_id ?? 0}`;
   const chooseValue = (item, attributeId, valueId) => {
     const key = itemKey(item);
@@ -129,9 +127,13 @@ function CartDrawer() {
   const hasUnselectedVariants = cart.items.some((item) => item.needs_variant);
 
   return (
-    <div className="fixed inset-0 z-[70]">
-      <button type="button" onClick={() => setOpen(false)} aria-label="Fermer le panier" className="absolute inset-0 bg-secondary-shade/30" />
-      <aside className="absolute inset-y-[5%] right-0 flex w-[90%] max-w-md flex-col overflow-hidden bg-white shadow-2xl lg:inset-y-0 lg:w-full">
+    <div
+      aria-hidden={!open}
+      inert={!open}
+      className={`fixed inset-0 z-[70] transition-opacity ease-out ${open ? 'duration-300 opacity-100' : 'duration-200 opacity-0 pointer-events-none'}`}
+    >
+      <button type="button" onClick={() => setOpen(false)} aria-label="Fermer le panier" className={`absolute inset-0 bg-secondary-shade/30 transition-opacity ease-out ${open ? 'duration-300 opacity-100' : 'duration-200 opacity-0'}`} />
+      <aside className={`absolute inset-y-[5%] right-0 flex w-[90%] max-w-md flex-col overflow-hidden bg-white shadow-2xl transition-transform ease-out lg:inset-y-0 lg:w-full ${open ? 'duration-300 translate-x-0' : 'duration-250 translate-x-full'}`}>
         <div className="flex items-center justify-between border-b border-secondary-shade/10 px-5 py-5 sm:px-8 sm:py-6">
           <h2 className="font-display text-xl italic text-secondary-shade sm:text-2xl">Mon panier</h2>
           <button type="button" onClick={() => setOpen(false)} className="text-secondary-shade transition hover:text-primary" aria-label="Fermer">

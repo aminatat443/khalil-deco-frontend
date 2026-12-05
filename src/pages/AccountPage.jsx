@@ -265,7 +265,7 @@ export default function AccountPage() {
       </main>
       <StoreFooter />
       <StoreAssistant />
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </>
   );
 }

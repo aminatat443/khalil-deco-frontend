@@ -384,7 +384,7 @@ export default function ProductPage() {
           )}
           <StoreFooter navigation={data.navigation ?? []} />
           <StoreAssistant phone={data.whatsappPhone} />
-          {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
+          <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
         </>
       )}
     </>
