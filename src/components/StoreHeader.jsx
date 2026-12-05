@@ -74,7 +74,7 @@ export default function StoreHeader({ navigation = [] }) {
       <div className="border-b border-secondary-shade/10 px-4 py-1.5 text-center text-[9px] font-medium uppercase tracking-[0.08em] text-grey sm:text-[11px] sm:tracking-[0.2em]">
         Livraison partout au Sénégal — Décoration, faux plafonds &amp; quincaillerie
       </div>
-      <div className={`relative border-b bg-white transition-[height] duration-300 ${scrolled ? 'h-20 border-secondary-shade/10 shadow-[0_1px_0_0_rgba(33,55,55,0.06)]' : 'h-24 border-transparent'}`}>
+      <div onMouseLeave={() => setOpenCategory(null)} className={`relative border-b bg-white transition-[height] duration-300 ${scrolled ? 'h-20 border-secondary-shade/10 shadow-[0_1px_0_0_rgba(33,55,55,0.06)]' : 'h-24 border-transparent'}`}>
         <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-4 px-6 sm:px-10 xl:flex xl:gap-10">
           <button type="button" onClick={() => setMobileOpen(true)} className="text-secondary-shade transition hover:text-primary xl:hidden" aria-label="Menu">
             <i className="fa-solid fa-bars text-[19px]" />
@@ -83,7 +83,7 @@ export default function StoreHeader({ navigation = [] }) {
             <img src="/images/logo_khalil_deco_full.png" alt="Khalil Déco" className="h-14 w-auto sm:h-16" />
           </Link>
 
-          <nav onMouseLeave={() => setOpenCategory(null)} className="hidden h-full flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-8">
+          <nav className="hidden h-full flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-8">
             {navCategories.map((category) => (
               <div key={category.id} onMouseEnter={() => setOpenCategory(category.id)} className="relative flex h-full items-center">
                 <Link to={`/${category.slug}`} className={`whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.12em] transition hover:text-primary ${openCategory === category.id ? 'text-primary' : 'text-secondary-shade'}`}>
@@ -107,7 +107,7 @@ export default function StoreHeader({ navigation = [] }) {
             <Link to="/recherche?promotions=1" className="text-[13px] font-semibold uppercase tracking-[0.12em] text-primary transition hover:text-primary-shade">Promo</Link>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-6">
+          <div onMouseEnter={() => setOpenCategory(null)} className="ml-auto flex shrink-0 items-center gap-6">
             <button type="button" onClick={() => setSearchOpen((value) => !value)} className="text-secondary-shade transition hover:text-primary" aria-label="Rechercher">
               <i className={`fa-solid fa-fw text-[17px] ${searchOpen ? 'fa-xmark' : 'fa-magnifying-glass'}`} />
             </button>
@@ -123,16 +123,20 @@ export default function StoreHeader({ navigation = [] }) {
                 <button type="button" onClick={() => setAccountOpen((value) => !value)} className="flex items-center gap-1.5 text-secondary-shade transition hover:text-primary" aria-label="Compte">
                   <i className="fa-solid fa-user text-[17px]" /><i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
                 </button>
-                {accountOpen && <div className="absolute right-0 top-full z-30 w-52 border border-secondary-shade/10 bg-white py-3 pt-4 shadow-[0_24px_40px_-24px_rgba(33,55,55,0.18)]">
-                  <p className="px-5 pb-2 text-xs text-grey">Connecté en tant que</p>
-                  <p className="px-5 pb-3 text-sm font-medium text-secondary-shade">{user.name}</p>
-                  <Link to="/mon-compte" className="block border-t border-secondary-shade/10 px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mon profil</Link>
-                  {user.isStaff ? <a href={backendUrl('/admin')} className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Back-office</a> : <>
-                    <Link to="/mon-compte/commandes" className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mes commandes</Link>
-                    <Link to="/mon-compte/retours" className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mes retours</Link>
-                  </>}
-                  <button type="button" onClick={() => logout()} className="block w-full border-t border-secondary-shade/10 px-5 py-2.5 text-left text-sm text-secondary-shade transition hover:text-primary">Se déconnecter</button>
-                </div>}
+                {accountOpen && (
+                  <div className="absolute right-0 top-full z-30 pt-4">
+                    <div className="w-52 border border-secondary-shade/10 bg-white py-3 shadow-[0_24px_40px_-24px_rgba(33,55,55,0.18)]">
+                      <p className="px-5 pb-2 text-xs text-grey">Connecté en tant que</p>
+                      <p className="px-5 pb-3 text-sm font-medium text-secondary-shade">{user.name}</p>
+                      <Link to="/mon-compte" className="block border-t border-secondary-shade/10 px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mon profil</Link>
+                      {user.isStaff ? <a href={backendUrl('/admin')} className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Back-office</a> : <>
+                        <Link to="/mon-compte/commandes" className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mes commandes</Link>
+                        <Link to="/mon-compte/retours" className="block px-5 py-2.5 text-sm text-secondary-shade transition hover:text-primary">Mes retours</Link>
+                      </>}
+                      <button type="button" onClick={() => logout()} className="block w-full border-t border-secondary-shade/10 px-5 py-2.5 text-left text-sm text-secondary-shade transition hover:text-primary">Se déconnecter</button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
             {!user?.isStaff && <>

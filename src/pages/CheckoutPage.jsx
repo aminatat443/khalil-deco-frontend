@@ -93,7 +93,10 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelector('[data-checkout-action]')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -293,7 +296,7 @@ export default function CheckoutPage() {
                   )}
                   <Field label="Téléphone" name="customer_phone" type="tel" value={form.customer_phone} onChange={(value) => setField('customer_phone', value)} placeholder="77 000 00 00" required />
                 </div>
-                <button type="button" onClick={next} className="mt-10 bg-secondary-shade px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary">Continuer</button>
+                <button type="button" data-checkout-action onClick={next} className="mt-10 bg-secondary-shade px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary">Continuer</button>
               </section>
             )}
 
@@ -402,7 +405,7 @@ export default function CheckoutPage() {
                 {deliveryFee === 0 && <p className="mt-2 text-xs text-primary"><i className="fa-brands fa-whatsapp mr-1" />Nous vous contacterons sur WhatsApp pour confirmer le tarif et le délai de livraison.</p>}
                 <div className="mt-10 flex gap-4">
                   <button type="button" onClick={previous} className="px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-secondary-shade transition hover:text-primary">Retour</button>
-                  <button type="submit" disabled={submitting} className="bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary-shade disabled:opacity-50">
+                  <button type="submit" data-checkout-action disabled={submitting} className="bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary-shade disabled:opacity-50">
                     {submitting ? 'Traitement…' : paymentMethod === 'cod' ? 'Confirmer la commande' : `Payer ${money(total)} FCFA`}
                   </button>
                 </div>
@@ -430,7 +433,7 @@ function StepButtons({ onPrevious, onNext }) {
   return (
     <div className="mt-10 flex gap-4">
       <button type="button" onClick={onPrevious} className="px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-secondary-shade transition hover:text-primary">Retour</button>
-      <button type="button" onClick={onNext} className="bg-secondary-shade px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary">Continuer</button>
+      <button type="button" data-checkout-action onClick={onNext} className="bg-secondary-shade px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary">Continuer</button>
     </div>
   );
 }

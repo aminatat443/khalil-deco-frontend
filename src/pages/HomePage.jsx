@@ -23,22 +23,27 @@ export default function HomePage() {
   const [data, setData] = useState(null);
 
   const loadHome = async (signal) => {
-    try {
-      const content = await getPublicContent();
-      if (!signal.aborted && content?.home) setData(content.home);
-    } catch (requestError) {
-      console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
-    }
+    const snapshotRequest = getPublicContent()
+      .then((content) => {
+        if (!signal.aborted && content?.home) {
+          setData((current) => current ?? content.home);
+        }
+      })
+      .catch((requestError) => {
+        console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
+      });
 
-    if (signal.aborted) return;
+    const apiRequest = api.get('/home', { signal })
+      .then(({ data: home }) => {
+        if (!signal.aborted) setData(home);
+      })
+      .catch((requestError) => {
+        if (requestError.code !== 'ERR_CANCELED') {
+          console.error('Impossible de charger les données de la boutique.', requestError);
+        }
+      });
 
-    try {
-      const response = await api.get('/home', { signal });
-      if (!signal.aborted) setData(response.data);
-    } catch (requestError) {
-      if (requestError.code === 'ERR_CANCELED') return;
-      console.error('Impossible de charger les données de la boutique.', requestError);
-    }
+    await Promise.all([snapshotRequest, apiRequest]);
   };
 
   useEffect(() => {

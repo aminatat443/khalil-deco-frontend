@@ -102,6 +102,12 @@ export default function ProductPage() {
     variant.values.length === selectedValueIds.length
     && selectedValueIds.every((id) => variant.values.includes(id))
   )) ?? null;
+  const selectedVariantLabel = selectedVariant
+    ? selectedVariant.values
+      .map((valueId) => attributes.flatMap((attribute) => attribute.values).find((option) => option.id === valueId)?.value)
+      .filter(Boolean)
+      .join(' / ')
+    : '';
   const hasStock = variants.length === 0
     ? Number(product?.stock ?? 0) > 0
     : selectedVariant
@@ -115,9 +121,10 @@ export default function ProductPage() {
 
   useEffect(() => {
     if (backendReady && product && !hasStock) {
-      notify(`Le stock de ${product.name} est épuisé.`);
+      const variant = selectedVariantLabel ? ` — ${selectedVariantLabel}` : '';
+      notify(`Le stock de ${product.name}${variant} est épuisé.`);
     }
-  }, [backendReady, product?.id, product?.name, hasStock, selectedVariant?.id, notify]);
+  }, [backendReady, product?.id, product?.name, hasStock, selectedVariant?.id, selectedVariantLabel, notify]);
 
   const activeImages = useMemo(() => {
     if (!product) return [];
