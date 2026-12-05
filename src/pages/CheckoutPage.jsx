@@ -91,6 +91,14 @@ export default function CheckoutPage() {
     }
   }, [location.search]);
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [step]);
+
   const selectedDelivery = useMemo(
     () => data?.deliveries.find((delivery) => String(delivery.id) === deliveryId),
     [data?.deliveries, deliveryId],
@@ -132,13 +140,11 @@ export default function CheckoutPage() {
       setAddressError('');
     }
     setStep((current) => Math.min(4, current + 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const previous = () => {
     setStep((current) => Math.max(1, current - 1));
     setError('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const applyCoupon = async () => {
