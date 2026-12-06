@@ -21,6 +21,12 @@ export default function App() {
   const params = new URLSearchParams(location.search);
   const emailVerified = params.get('email_verified') === '1';
 
+  useEffect(() => {
+    if (location.pathname === '/commande' || location.pathname.startsWith('/commande/')) return;
+
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   const closeEmailVerifiedModal = () => {
     params.delete('email_verified');
     navigate({
