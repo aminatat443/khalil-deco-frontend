@@ -194,14 +194,35 @@ export default function OrderDetailPage() {
                 )}
               </div>
             ) : (
-              <section aria-label="Suivi de commande" className="mt-12 overflow-x-auto border border-secondary-shade/10 bg-white p-5 shadow-sm sm:p-8">
-                <div className="flex items-start justify-between gap-1 sm:gap-0">
+              <section aria-label="Suivi de commande" className="mt-12 border border-secondary-shade/10 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+                <ol className="space-y-3 lg:hidden">
                   {steps.map(([key, label], index) => {
                     const currentIndex = steps.findIndex(([stepKey]) => stepKey === order.statusKey);
                     const complete = index <= currentIndex;
                     const checked = index < currentIndex || order.statusKey === 'livree';
                     return (
-                      <div key={key} className="flex w-[88px] shrink-0 flex-col items-center text-center sm:w-auto sm:flex-1 sm:shrink">
+                      <li key={key} className="flex items-start gap-3">
+                        <div className="flex w-7 shrink-0 flex-col items-center">
+                          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold ${complete ? 'bg-primary text-white' : 'bg-grey-tint text-grey'}`}>
+                            {checked ? <i className="fa-solid fa-check text-[9px]" /> : index + 1}
+                          </span>
+                          {index < steps.length - 1 && <span className={`mt-1 h-5 w-px ${index < currentIndex ? 'bg-primary' : 'bg-grey-tint'}`} />}
+                        </div>
+                        <p className={`pt-1 text-xs font-medium uppercase tracking-[0.05em] ${complete ? 'text-secondary-shade' : 'text-grey'}`}>
+                          {label}
+                          {index === currentIndex && <span className="ml-2 text-[10px] font-semibold text-primary">En cours</span>}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <div className="hidden items-start justify-between gap-1 lg:flex">
+                  {steps.map(([key, label], index) => {
+                    const currentIndex = steps.findIndex(([stepKey]) => stepKey === order.statusKey);
+                    const complete = index <= currentIndex;
+                    const checked = index < currentIndex || order.statusKey === 'livree';
+                    return (
+                      <div key={key} className="flex flex-1 flex-col items-center text-center">
                         <div className="flex w-full items-center">
                           <div className={`h-px flex-1 ${index === 0 ? 'bg-transparent' : (index <= currentIndex ? 'bg-primary' : 'bg-grey-tint')}`} />
                           <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${complete ? 'bg-primary text-white' : 'bg-grey-tint text-grey'}`}>

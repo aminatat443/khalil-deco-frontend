@@ -23,27 +23,34 @@ export default function HomePage() {
   const [data, setData] = useState(null);
 
   const loadHome = async (signal) => {
-    const snapshotRequest = getPublicContent()
-      .then((content) => {
-        if (!signal.aborted && content?.home) {
-          setData((current) => current ?? content.home);
-        }
-      })
-      .catch((requestError) => {
-        console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
-      });
+    try {
+      const content = await getPublicContent();
+      if (!signal.aborted && content?.home) setData(content.home);
+    } catch (requestError) {
+      console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
+    }
 
-    const apiRequest = api.get('/home', { signal })
-      .then(({ data: home }) => {
+    if (signal.aborted) return;
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const { data: home } = await api.get('/home', { signal });
         if (!signal.aborted) setData(home);
-      })
-      .catch((requestError) => {
-        if (requestError.code !== 'ERR_CANCELED') {
-          console.error('Impossible de charger les données de la boutique.', requestError);
-        }
-      });
+        return;
+      } catch (requestError) {
+        if (requestError.code === 'ERR_CANCELED' || signal.aborted) return;
 
-    await Promise.all([snapshotRequest, apiRequest]);
+        const canRetry = attempt === 0 && (!requestError.response || requestError.response.status >= 500);
+        if (canRetry) {
+          await new Promise((resolve) => window.setTimeout(resolve, 800));
+          if (signal.aborted) return;
+          continue;
+        }
+
+        console.error('Impossible de charger les données de la boutique.', requestError);
+        break;
+      }
+    }
   };
 
   useEffect(() => {

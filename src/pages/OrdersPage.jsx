@@ -133,7 +133,7 @@ export default function OrdersPage() {
                         <span className="block text-xs text-grey sm:ml-2 sm:inline">{order.createdAt} · {order.itemsCount} article(s)</span>
                       </div>
                       <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-4">
-                        <span className={`inline-flex px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] ${toneClasses[order.tone] ?? toneClasses.neutral}`}>{order.status}</span>
+                        <span className={`inline-flex max-w-[65%] whitespace-normal break-words px-2.5 py-1.5 text-[10px] font-semibold uppercase leading-tight tracking-[0.06em] sm:max-w-none sm:whitespace-nowrap ${toneClasses[order.tone] ?? toneClasses.neutral}`}>{order.status}</span>
                         <span className="whitespace-nowrap text-sm font-medium text-secondary-shade">{formatMoney(order.total)} FCFA</span>
                       </div>
                     </div>
