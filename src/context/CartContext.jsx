@@ -151,7 +151,7 @@ function CartDrawer() {
     <div
       aria-hidden={!open}
       inert={!open}
-      className={`fixed inset-0 z-[70] transition-opacity ease-out ${open ? 'duration-300 opacity-100' : 'duration-200 opacity-0 pointer-events-none'}`}
+      className={`fixed inset-0 z-[90] transition-opacity ease-out ${open ? 'duration-300 opacity-100' : 'duration-200 opacity-0 pointer-events-none'}`}
     >
       <button type="button" onClick={() => setOpen(false)} aria-label="Fermer le panier" className={`absolute inset-0 bg-secondary-shade/30 transition-opacity ease-out ${open ? 'duration-300 opacity-100' : 'duration-200 opacity-0'}`} />
       <aside className={`absolute inset-y-[5%] right-0 flex w-[90%] max-w-md flex-col overflow-hidden bg-white shadow-2xl transition-transform ease-out lg:inset-y-0 lg:w-full ${open ? 'duration-300 translate-x-0' : 'duration-250 translate-x-full'}`}>

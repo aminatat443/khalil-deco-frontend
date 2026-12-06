@@ -70,7 +70,7 @@ export default function StoreHeader({ navigation = [] }) {
   const searchHref = `/recherche?q=${encodeURIComponent(query)}`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
+    <header className={`sticky top-0 ${favoritesOpen ? 'z-[100]' : 'z-50'} bg-white`}>
       <div className="border-b border-secondary-shade/10 px-4 py-1.5 text-center text-[9px] font-medium uppercase tracking-[0.08em] text-grey sm:text-[11px] sm:tracking-[0.2em]">
         Livraison partout au Sénégal — Décoration, faux plafonds &amp; quincaillerie
       </div>

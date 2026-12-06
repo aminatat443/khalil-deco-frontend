@@ -92,6 +92,8 @@ export default function CheckoutPage() {
   }, [location.search]);
 
   useEffect(() => {
+    if (loading || !data?.cart?.items?.length || data.cart.items.some((item) => item.needs_variant)) return undefined;
+
     const frame = window.requestAnimationFrame(() => {
       document.querySelector('[data-checkout-action]')?.scrollIntoView({
         behavior: 'smooth',
@@ -100,7 +102,7 @@ export default function CheckoutPage() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [step]);
+  }, [step, loading, data]);
 
   const selectedDelivery = useMemo(
     () => data?.deliveries.find((delivery) => String(delivery.id) === deliveryId),
