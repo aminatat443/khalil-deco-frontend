@@ -165,7 +165,7 @@ export default function StoreHeader({ navigation = [] }) {
                     <div className="grid grid-cols-3 gap-5 sm:grid-cols-4 md:grid-cols-6">
                       {suggestions.map((product) => (
                         <Link key={product.id} to={`/produit/${product.slug}`} className="group block">
-                          <div className="aspect-square overflow-hidden bg-grey-tint"><img src={product.image} alt={product.name} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" /></div>
+                          <div className="aspect-square overflow-hidden bg-grey-tint"><img src={product.image} alt={product.name} className="h-full w-full object-contain" /></div>
                           <p className="mt-2 truncate text-xs text-secondary-shade group-hover:text-primary">{product.name}</p>
                           <p className="text-xs font-medium text-primary">{money(product.price)} FCFA</p>
                         </Link>
@@ -229,7 +229,7 @@ export default function StoreHeader({ navigation = [] }) {
               </div>
             ) : favorites.map((item) => (
               <div key={item.id} className="flex items-center gap-3 border-b border-secondary-shade/10 py-4 sm:gap-4 sm:py-5">
-                <a href={item.url} className="h-20 w-16 shrink-0 overflow-hidden bg-grey-tint sm:h-24 sm:w-20"><img src={item.image} alt={item.name} className="h-full w-full object-cover" /></a>
+                <a href={item.url} className="h-20 w-16 shrink-0 overflow-hidden bg-grey-tint sm:h-24 sm:w-20"><img src={item.image} alt={item.name} className="h-full w-full object-contain" /></a>
                 <div className="min-w-0 flex-1">
                   <a href={item.url} className="text-xs font-medium text-secondary-shade hover:text-primary sm:text-sm">{item.name}</a>
                   <p className="mt-1 whitespace-nowrap text-[11px] text-grey sm:text-xs">{money(item.price)} FCFA</p>

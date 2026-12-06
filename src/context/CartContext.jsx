@@ -177,7 +177,7 @@ function CartDrawer() {
               <div key={itemKey(item)} className="border-b border-secondary-shade/10 py-4 sm:py-5">
                 <div className="flex items-center gap-3 sm:gap-4">
                   <Link to={`/produit/${item.slug}`} onClick={() => setOpen(false)} className="h-20 w-16 shrink-0 overflow-hidden bg-grey-tint sm:h-24 sm:w-20">
-                    {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-cover" />}
+                    {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-contain" />}
                   </Link>
                   <div className="min-w-0 flex-1">
                     <Link to={`/produit/${item.slug}`} onClick={() => setOpen(false)} className="text-xs font-medium text-secondary-shade hover:text-primary sm:text-sm">{item.name}</Link>

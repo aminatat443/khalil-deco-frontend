@@ -22,7 +22,7 @@ export default function ProductCard({ product }) {
               src={product.image}
               alt={product.name}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+              className="h-full w-full object-contain"
             />
           )}
         </Link>
