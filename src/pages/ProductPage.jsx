@@ -224,7 +224,7 @@ export default function ProductPage() {
     return (
       <>
         <StoreHeader />
-        <main className="reduced-zoom-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
+        <main className="product-detail-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
           <div className="grid gap-12 md:grid-cols-2">
             <div className="aspect-[10/7] animate-pulse bg-grey-tint" />
             <div className="space-y-5"><div className="h-10 w-3/4 animate-pulse bg-grey-tint" /><div className="h-5 w-1/3 animate-pulse bg-grey-tint" /><div className="h-32 animate-pulse bg-grey-tint" /></div>
@@ -249,7 +249,7 @@ export default function ProductPage() {
             </nav>
           </div>
 
-          <main className="reduced-zoom-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
+          <main className="product-detail-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
             <div className="grid gap-20 md:grid-cols-2">
               <div className="space-y-3">
                 <div className="group relative aspect-[10/7] overflow-hidden bg-grey-tint">

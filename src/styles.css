@@ -45,6 +45,10 @@
     .reduced-zoom-main {
       zoom: 0.9;
     }
+
+    .product-detail-main {
+      zoom: 0.8;
+    }
   }
 
   @media (max-width: 767px) {
