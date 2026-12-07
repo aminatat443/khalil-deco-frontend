@@ -381,7 +381,7 @@ export default function CheckoutPage() {
                   {data.cart.items.map((item) => (
                     <div key={`${item.product_id}:${item.variant_id || 0}`} className="flex items-center justify-between gap-4 py-4">
                       <div className="flex min-w-0 items-center gap-4">
-                        {item.image && <img src={item.image} alt="" className="h-14 w-12 shrink-0 object-contain" />}
+                        {item.image && <img src={item.image} alt="" className="h-14 w-12 shrink-0 object-cover" />}
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-secondary-shade">{item.name}</p>
                           {item.variant_label && <p className="text-xs text-grey">{item.variant_label}</p>}

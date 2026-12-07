@@ -224,7 +224,7 @@ export default function ProductPage() {
     return (
       <>
         <StoreHeader />
-        <main className="product-detail-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
+        <main className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
           <div className="grid gap-12 md:grid-cols-2">
             <div className="aspect-[10/7] animate-pulse bg-grey-tint" />
             <div className="space-y-5"><div className="h-10 w-3/4 animate-pulse bg-grey-tint" /><div className="h-5 w-1/3 animate-pulse bg-grey-tint" /><div className="h-32 animate-pulse bg-grey-tint" /></div>
@@ -249,7 +249,7 @@ export default function ProductPage() {
             </nav>
           </div>
 
-          <main className="product-detail-main mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
+          <main className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
             <div className="grid gap-20 md:grid-cols-2">
               <div className="space-y-3">
                 <div className="group relative aspect-[10/7] overflow-hidden bg-grey-tint">
@@ -259,7 +259,7 @@ export default function ProductPage() {
                       src={image.main}
                       alt={image.alt}
                       onClick={() => setLightbox(true)}
-                      className={`absolute inset-0 h-full w-full cursor-zoom-in object-contain transition duration-500 ease-out ${activeImage === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                      className={`absolute inset-0 h-full w-full cursor-zoom-in object-cover transition duration-500 ease-out group-hover:scale-105 ${activeImage === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                     />
                   ))}
                   {activeImages.length > 1 && <>
@@ -271,7 +271,7 @@ export default function ProductPage() {
                   <div className="grid grid-cols-4 gap-3">
                     {activeImages.map((image, index) => (
                       <button key={`${image.thumb}-${index}`} type="button" onClick={() => setActiveImage(index)} className={`aspect-square overflow-hidden bg-grey-tint transition ${activeImage === index ? 'ring-2 ring-primary' : 'opacity-70 hover:opacity-100'}`}>
-                        <img src={image.thumb} alt={image.alt} className="h-full w-full object-contain" />
+                        <img src={image.thumb} alt={image.alt} className="h-full w-full object-cover" />
                       </button>
                     ))}
                   </div>

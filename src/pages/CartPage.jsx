@@ -65,7 +65,7 @@ export default function CartPage() {
                   <div key={itemKey(item)} className="py-6">
                     <div className="flex items-center gap-5">
                       <Link to={`/produit/${item.slug}`} className="h-24 w-20 shrink-0 overflow-hidden bg-grey-tint">
-                        {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-contain" />}
+                        {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-cover" />}
                       </Link>
 
                       <div className="min-w-0 flex-1">
