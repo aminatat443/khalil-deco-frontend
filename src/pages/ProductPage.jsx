@@ -18,7 +18,7 @@ const ratingLabels = ['', 'Décevant', 'Moyen', 'Bien', 'Très bien', 'Excellent
 export default function ProductPage() {
   const { slug } = useParams();
   const { user } = useAuth();
-  const { addProduct, notify, setOpen: setCartOpen } = useCart();
+  const { addProduct, setOpen: setCartOpen } = useCart();
   const { isFavorite, toggle } = useFavorites();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -34,6 +34,7 @@ export default function ProductPage() {
   const [reviewMessage, setReviewMessage] = useState('');
   const [reviewPending, setReviewPending] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [stockUnavailable, setStockUnavailable] = useState(false);
 
   const loadProduct = useCallback(async (signal) => {
     setLoading(true);
@@ -119,13 +120,6 @@ export default function ProductPage() {
       ? selectedVariant.stock
       : null;
 
-  useEffect(() => {
-    if (backendReady && product && !hasStock) {
-      const variant = selectedVariantLabel ? ` — ${selectedVariantLabel}` : '';
-      notify(`Le stock de ${product.name}${variant} est épuisé.`);
-    }
-  }, [backendReady, product?.id, product?.name, hasStock, selectedVariant?.id, selectedVariantLabel, notify]);
-
   const activeImages = useMemo(() => {
     if (!product) return [];
     if (selectedVariant?.images?.length) return selectedVariant.images;
@@ -150,6 +144,7 @@ export default function ProductPage() {
   };
 
   const setOption = (attributeId, valueId) => {
+    setStockUnavailable(false);
     setSelected((current) => ({
       ...current,
       [attributeId]: current[attributeId] === valueId ? null : valueId,
@@ -163,8 +158,11 @@ export default function ProductPage() {
 
   const addToCart = async () => {
     if (!backendReady) return;
+    setStockUnavailable(false);
     setAdding(true);
-    const added = await addProduct(product.id, selectedVariant?.id ?? null);
+    const added = await addProduct(product.id, selectedVariant?.id ?? null, {
+      onStockUnavailable: () => setStockUnavailable(true),
+    });
     setAdding(false);
     if (added) setCartOpen(true);
   };
@@ -332,7 +330,7 @@ export default function ProductPage() {
                       </div>
                     ))}
                   </div>
-                  {selectedVariant && selectedVariant.stock <= 0 && <p className="text-sm font-medium text-primary-shade">Rupture de stock pour cette variante.</p>}
+                  {((selectedVariant && selectedVariant.stock <= 0) || stockUnavailable) && <p role="status" className="text-sm font-medium text-primary-shade">Rupture de stock pour cette variante.</p>}
                   <div className="flex gap-3">
                     <button type="button" onClick={addToCart} disabled={!backendReady || !hasStock || adding || user?.isStaff} className="flex flex-1 items-center justify-center gap-2 bg-primary py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-primary-shade disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-primary">
                       <i className={`fa-solid ${adding ? 'fa-circle-notch fa-spin' : 'fa-bag-shopping'}`} />{backendReady ? 'Ajouter au panier' : 'Vérification du stock…'}

@@ -42,7 +42,7 @@ export function CartProvider({ children }) {
     return () => window.removeEventListener('khalil:cart-refresh', refreshCart);
   }, [refresh]);
 
-  const mutate = useCallback(async (request) => {
+  const mutate = useCallback(async (request, onStockUnavailable) => {
     setPending(true);
     try {
       const { data } = await request();
@@ -56,15 +56,18 @@ export function CartProvider({ children }) {
         || 'Une erreur est survenue pendant la mise à jour du panier.'
       );
       setError(message);
-      if (requestError.response?.data?.stock_unavailable) notify(message);
+      if (requestError.response?.data?.stock_unavailable) {
+        if (onStockUnavailable) onStockUnavailable(message);
+        else notify(message);
+      }
       return false;
     } finally {
       setPending(false);
     }
   }, [notify]);
 
-  const addProduct = useCallback((productId, variantId = null) => (
-    mutate(() => api.post('/cart/items', { product_id: productId, variant_id: variantId }))
+  const addProduct = useCallback((productId, variantId = null, options = {}) => (
+    mutate(() => api.post('/cart/items', { product_id: productId, variant_id: variantId }), options.onStockUnavailable)
   ), [mutate]);
 
   const removeItem = useCallback((item) => (
