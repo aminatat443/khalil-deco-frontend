@@ -49,8 +49,8 @@ export default function AuthModal({ open = false, onClose }) {
       }
 
       loginWithToken({ token: event.data.token, user: event.data.user });
-      if (event.data.user.isStaff && event.data.redirect) {
-        window.location.assign(event.data.redirect);
+      if (event.data.user.isStaff) {
+        window.location.assign(event.data.redirect || backendUrl('/admin'));
       } else {
         onCloseRef.current();
       }
@@ -98,7 +98,11 @@ export default function AuthModal({ open = false, onClose }) {
 
     try {
       if (mode === 'login') {
-        await login({ email: form.get('email'), password: form.get('password') });
+        const result = await login({ email: form.get('email'), password: form.get('password') });
+        if (result.user?.isStaff) {
+          window.location.assign(backendUrl('/admin'));
+          return;
+        }
         onClose();
         return;
       }

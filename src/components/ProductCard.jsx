@@ -70,6 +70,10 @@ export default function ProductCard({ product }) {
             <span className="whitespace-nowrap text-xs text-grey/50 line-through">{formatPrice(product.oldPrice)} FCFA</span>
           )}
         </div>
+        <p className={`mt-2 text-[10px] font-semibold uppercase tracking-[0.08em] ${product.inStock ? 'text-green-600' : 'text-red-600'}`}>
+          <i className={`fa-solid ${product.inStock ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`} />
+          {product.inStock ? 'En stock' : 'Rupture de stock'}
+        </p>
       </Link>
     </article>
   );
