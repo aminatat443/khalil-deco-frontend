@@ -248,18 +248,17 @@ export default function ProductPage() {
           </div>
 
           <main className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
-            <div className="grid gap-20 md:grid-cols-2">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
               <div className="space-y-3">
-                <div className="group relative aspect-[10/7] overflow-hidden bg-grey-tint">
-                  {activeImages.map((image, index) => (
+                <div className="group relative overflow-hidden bg-grey-tint">
+                  {activeImages[activeImage] ? (
                     <img
-                      key={`${image.main}-${index}`}
-                      src={image.main}
-                      alt={image.alt}
+                      src={activeImages[activeImage].main}
+                      alt={activeImages[activeImage].alt}
                       onClick={() => setLightbox(true)}
-                      className={`absolute inset-0 h-full w-full cursor-zoom-in object-cover transition duration-500 ease-out group-hover:scale-105 ${activeImage === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                      className="block h-auto w-full cursor-zoom-in"
                     />
-                  ))}
+                  ) : <div className="aspect-[10/7]" />}
                   {activeImages.length > 1 && <>
                     <button type="button" onClick={() => moveImage(-1)} className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-white/90 text-secondary-shade opacity-100 shadow transition hover:text-primary lg:opacity-0 lg:group-hover:opacity-100" aria-label="Image précédente"><i className="fa-solid fa-chevron-left text-xs" /></button>
                     <button type="button" onClick={() => moveImage(1)} className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center bg-white/90 text-secondary-shade opacity-100 shadow transition hover:text-primary lg:opacity-0 lg:group-hover:opacity-100" aria-label="Image suivante"><i className="fa-solid fa-chevron-right text-xs" /></button>
@@ -276,7 +275,7 @@ export default function ProductPage() {
                 )}
               </div>
 
-              <div className="md:pt-4">
+              <div className="lg:pt-4">
                 {(product.isNew || product.isPromo) && (
                   <p className={`mb-4 text-xs font-semibold uppercase tracking-[0.2em] ${product.isPromo ? 'text-primary' : 'text-secondary-shade'}`}>{product.isPromo ? 'Promo' : 'Nouveau'}</p>
                 )}
