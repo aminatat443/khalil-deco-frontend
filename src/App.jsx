@@ -14,6 +14,8 @@ import OrderDetailPage from './pages/OrderDetailPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import CheckoutConfirmationPage from './pages/CheckoutConfirmationPage.jsx';
 import CheckoutAttemptPage from './pages/CheckoutAttemptPage.jsx';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage.jsx';
+import TermsOfUsePage from './pages/TermsOfUsePage.jsx';
 
 export default function App() {
   const location = useLocation();
@@ -50,6 +52,8 @@ export default function App() {
         <Route path="/commande" element={<CheckoutPage />} />
         <Route path="/commande/confirmation" element={<CheckoutConfirmationPage />} />
         <Route path="/commande/tentative/:reference" element={<CheckoutAttemptPage />} />
+        <Route path="/confidentialite" element={<PrivacyPolicyPage />} />
+        <Route path="/conditions-utilisation" element={<TermsOfUsePage />} />
         <Route path="/mon-compte" element={<AccountPage />} />
         <Route path="/mon-compte/retours" element={<ReturnsPage />} />
         <Route path="/mon-compte/commandes" element={<OrdersPage />} />

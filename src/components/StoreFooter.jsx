@@ -64,7 +64,14 @@ export default function StoreFooter({ navigation = [] }) {
         </div>
         <div className="md:col-span-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-grey">Service client</h3>
-          <ul className="mt-5 space-y-3 text-sm text-secondary-shade"><li>Contact</li><li>Livraison</li><li>Retours</li><li>FAQ</li></ul>
+          <ul className="mt-5 space-y-3 text-sm text-secondary-shade">
+            <li>Contact</li>
+            <li>Livraison</li>
+            <li>Retours</li>
+            <li>FAQ</li>
+            <li><Link to="/confidentialite" className="transition hover:text-primary">Politique de confidentialité</Link></li>
+            <li><Link to="/conditions-utilisation" className="transition hover:text-primary">Conditions d’utilisation</Link></li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-secondary-shade/10">

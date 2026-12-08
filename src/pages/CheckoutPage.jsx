@@ -67,9 +67,7 @@ export default function CheckoutPage() {
       }));
       setDeliveryId(result.matchedDeliveryId ? String(result.matchedDeliveryId) : '');
       const returnedFromPayment = new URLSearchParams(window.location.search).get('payment') === 'cancelled';
-      setStep(returnedFromPayment ? 3 : (result.user && result.defaultAddress && result.matchedDeliveryId
-        ? 3
-        : (result.user && result.defaultAddress ? 2 : 1)));
+      setStep(returnedFromPayment ? 3 : 1);
     } catch (requestError) {
       if (requestError.code === 'ERR_CANCELED') return;
       console.error('Impossible de charger le checkout.', requestError);
