@@ -1,27 +1,45 @@
-const slugify = (value) => value
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-|-$/g, '');
-
-const navigationCategory = (name, children) => {
-  const slug = slugify(name);
+const navigationCategory = (slug, name, children) => {
   return {
     id: slug,
     name,
     slug,
-    children: children.map((childName) => {
-      const childSlug = slugify(`${name}-${childName}`);
-      return { id: childSlug, name: childName, slug: childSlug };
-    }),
+    children: children.map(([childName, childSlug]) => ({ id: childSlug, name: childName, slug: childSlug })),
   };
 };
 
 export const DEFAULT_NAVIGATION = [
-  navigationCategory('Femme', ['Robes', 'Ensembles', 'Tops', 'Chemisiers', 'T-shirts', 'Pantalons', 'Jeans', 'Jupes', 'Vestes', 'Manteaux', 'Pulls', 'Tenues tendance']),
-  navigationCategory('Homme', ['Chemises', 'T-shirts', 'Polos', 'Pantalons', 'Jeans', 'Shorts', 'Ensembles', 'Vestes', 'Pulls', 'Sweats', 'Tenues casual', 'Tenues élégantes']),
-  navigationCategory('Chaussures', ['Sneakers', 'Baskets', 'Sandales', 'Escarpins', 'Mocassins', 'Bottes', 'Chaussures homme', 'Chaussures femme', 'Chaussures casual', 'Chaussures élégantes']),
-  navigationCategory('Accessoires', ['Sacs', 'Sacs à main', 'Sacs à dos', 'Portefeuilles', 'Ceintures', 'Lunettes', 'Bijoux', 'Montres', 'Casquettes', 'Chapeaux', 'Foulards']),
-  navigationCategory('Maison & Décoration', ['Décoration murale', 'Vases', 'Miroirs', 'Bougies', 'Luminaires', 'Coussins', 'Tapis', 'Objets décoratifs', 'Rangement', 'Accessoires de table', 'Décoration chambre', 'Décoration salon']),
+  navigationCategory('faux-plafonds', 'Faux plafonds', [
+    ['Corniches', 'corniches'], ['Dalles de plafond', 'dalles-de-plafond'], ['Plaques de plâtre', 'plaques-de-platre'],
+    ['Profilés', 'profiles'], ['Rails et montants', 'rails-et-montants'], ['Suspentes', 'suspentes'],
+    ['Ossatures métalliques', 'ossatures-metalliques'], ['Trappes de visite', 'trappes-de-visite'],
+  ]),
+  navigationCategory('quincaillerie', 'Quincaillerie', [
+    ['Vis', 'vis'], ['Chevilles', 'chevilles'], ['Équerres', 'equerres'], ['Fixations', 'fixations'],
+    ['Connecteurs', 'connecteurs'], ['Tiges filetées', 'tiges-filetees'], ['Accessoires de montage', 'accessoires-de-montage'],
+  ]),
+  navigationCategory('decoration', 'Décoration', [
+    ['Papier peint', 'papier-peint'], ['Panneaux décoratifs', 'panneaux-decoratifs'], ['Miroirs', 'miroirs'],
+    ['Cadres', 'cadres'], ['Éléments muraux', 'elements-muraux'], ['Revêtements décoratifs', 'revetements-decoratifs'],
+  ]),
+  navigationCategory('eclairage', 'Éclairage', [
+    ['Spots LED', 'spots-led'], ['Rubans LED', 'rubans-led'], ['Suspensions', 'suspensions'],
+    ['Plafonniers', 'plafonniers'], ['Appliques murales', 'appliques-murales'], ['Éclairage décoratif', 'eclairage-decoratif'],
+  ]),
+  navigationCategory('outils-accessoires', 'Outils & accessoires', [
+    ['Cutter', 'cutter'], ['Mètre', 'metre'], ['Niveau', 'niveau'],
+    ['Perceuse & accessoires', 'perceuse-accessoires'], ['Spatules', 'spatules'], ['Matériel de finition', 'materiel-de-finition'],
+  ]),
 ];
+
+const mergeItems = (fallback, incoming = []) => {
+  const items = new Map(fallback.map((item) => [item.slug, item]));
+  for (const item of incoming) {
+    const previous = items.get(item.slug);
+    items.set(item.slug, previous
+      ? { ...previous, ...item, children: mergeItems(previous.children ?? [], item.children ?? []) }
+      : item);
+  }
+  return [...items.values()];
+};
+
+export const mergeNavigation = (navigation = []) => mergeItems(DEFAULT_NAVIGATION, navigation);

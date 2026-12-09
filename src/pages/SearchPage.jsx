@@ -22,7 +22,11 @@ export default function SearchPage() {
     try {
       const content = await getPublicContent();
       const cached = getCachedSearch(searchKey, content);
-      if (!signal.aborted && cached) setData(cached);
+      if (!signal.aborted && cached) {
+        setData(cached);
+        setLoading(false);
+        return;
+      }
     } catch (requestError) {
       console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
     }

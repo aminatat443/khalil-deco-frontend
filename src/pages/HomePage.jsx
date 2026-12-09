@@ -6,7 +6,7 @@ import ProductScroller from '../components/ProductScroller.jsx';
 import StoreAssistant from '../components/StoreAssistant.jsx';
 import StoreFooter from '../components/StoreFooter.jsx';
 import StoreHeader from '../components/StoreHeader.jsx';
-import { DEFAULT_NAVIGATION } from '../data/navigation.js';
+import { DEFAULT_NAVIGATION, mergeNavigation } from '../data/navigation.js';
 import { getPublicContent } from '../publicContent.js';
 
 const categoryIcons = {
@@ -25,7 +25,10 @@ export default function HomePage() {
   const loadHome = async (signal) => {
     try {
       const content = await getPublicContent();
-      if (!signal.aborted && content?.home) setData(content.home);
+      if (!signal.aborted && content?.home) {
+        setData(content.home);
+        return;
+      }
     } catch (requestError) {
       console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
     }
@@ -60,11 +63,13 @@ export default function HomePage() {
   }, []);
 
   const slides = data?.heroSlides ?? [];
-  const collectionSlug = data?.universes?.[0]?.slug || DEFAULT_NAVIGATION[0].slug;
+  const navigation = mergeNavigation(data?.navigation ?? []);
+  const universes = mergeNavigation(data?.universes?.length ? data.universes : data?.navigation ?? []);
+  const collectionSlug = universes[0]?.slug || DEFAULT_NAVIGATION[0].slug;
 
   return (
     <>
-      <StoreHeader navigation={data?.navigation ?? []} />
+      <StoreHeader navigation={navigation} />
       <main>
         <section className="mx-auto grid max-w-[1440px] items-center gap-8 px-6 py-12 sm:gap-10 sm:px-10 sm:py-14 md:justify-items-center md:gap-10 md:py-16 lg:h-[calc(100vh-8rem)] lg:min-h-[22rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:justify-items-stretch lg:gap-12 lg:py-8 xl:gap-14 xl:py-10 2xl:gap-16 2xl:py-14">
           <div className="text-center md:max-w-2xl lg:max-w-none lg:text-left">
@@ -83,13 +88,13 @@ export default function HomePage() {
           <HeroCarousel slides={slides} />
         </section>
 
-        {!!data?.universes?.length && (
+        {!!universes.length && (
           <section>
             <div className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10">
               <p className="text-xs font-medium uppercase tracking-[0.35em] text-grey">Univers</p>
               <h2 className="mt-3 font-display text-3xl font-normal italic text-secondary-shade sm:text-4xl">Explorez nos collections</h2>
               <div className="mt-10 grid grid-cols-5 gap-px bg-secondary-shade/10">
-                {data.universes.map((universe) => (
+                {universes.map((universe) => (
                   <Link key={universe.id} to={`/${universe.slug}`} className="group flex flex-col items-center justify-center gap-1.5 bg-white px-2 py-3 text-center outline-none transition-colors duration-300 hover:bg-primary-tint/40 focus-visible:bg-primary-tint/40 sm:gap-3 sm:p-4 lg:gap-4 lg:p-6">
                     <i className={`fa-solid ${categoryIcons[universe.slug] ?? 'fa-star'} text-xs text-secondary-shade/30 transition group-hover:text-primary sm:text-base lg:text-2xl`} />
                     <span className="font-display text-[9px] italic leading-tight text-secondary-shade sm:text-sm lg:text-lg">{universe.name}</span>
@@ -114,7 +119,7 @@ export default function HomePage() {
           </section>
         )}
 
-        {data?.universes?.map((universe, index) => {
+        {universes.map((universe, index) => {
           const products = data.editorials?.[universe.slug] ?? [];
           if (!products.length) return null;
           return (
@@ -131,7 +136,7 @@ export default function HomePage() {
           );
         })}
       </main>
-      <StoreFooter navigation={data?.navigation ?? []} />
+      <StoreFooter navigation={navigation} />
       <StoreAssistant phone={data?.whatsappPhone} />
     </>
   );

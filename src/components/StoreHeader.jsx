@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api, { backendUrl } from '../api.js';
-import { DEFAULT_NAVIGATION } from '../data/navigation.js';
+import { mergeNavigation } from '../data/navigation.js';
 import AuthModal from './AuthModal.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -24,7 +24,7 @@ export default function StoreHeader({ navigation = [] }) {
   const { user, logout } = useAuth();
   const { cart, setOpen: setCartOpen } = useCart();
   const { favorites, remove } = useFavorites();
-  const navCategories = navigation.length ? navigation : DEFAULT_NAVIGATION;
+  const navCategories = mergeNavigation(navigation);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);

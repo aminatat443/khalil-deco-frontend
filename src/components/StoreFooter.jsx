@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api.js';
+import { mergeNavigation } from '../data/navigation.js';
 
 export default function StoreFooter({ navigation = [] }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ loading: false, error: false, message: '' });
+  const navCategories = mergeNavigation(navigation);
 
   const subscribe = async (event) => {
     event.preventDefault();
@@ -52,7 +54,7 @@ export default function StoreFooter({ navigation = [] }) {
         <div>
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-grey">Boutique</h3>
           <ul className="mt-5 space-y-3 text-sm text-secondary-shade">
-            {navigation.slice(0, 4).map((category) => <li key={category.id}><Link to={`/${category.slug}`} className="transition hover:text-primary">{category.name}</Link></li>)}
+            {navCategories.map((category) => <li key={category.id}><Link to={`/${category.slug}`} className="transition hover:text-primary">{category.name}</Link></li>)}
           </ul>
         </div>
         <div>

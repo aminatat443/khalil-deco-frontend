@@ -21,18 +21,16 @@ export default function CatalogPage() {
 
   const loadCatalog = async (signal) => {
     setLoading(true);
-    let hasCachedData = false;
-    if (!searchKey) {
-      try {
-        const content = await getPublicContent();
-        const cached = getCachedCatalog(slug, content);
-        if (!signal.aborted && cached) {
-          setData(cached);
-          hasCachedData = true;
-        }
-      } catch (requestError) {
-        console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
+    try {
+      const content = await getPublicContent();
+      const cached = getCachedCatalog(slug, content, searchKey);
+      if (!signal.aborted && cached) {
+        setData(cached);
+        setLoading(false);
+        return;
       }
+    } catch (requestError) {
+      console.warn('Impossible de charger le catalogue public depuis R2.', requestError);
     }
 
     if (signal.aborted) return;
@@ -42,7 +40,7 @@ export default function CatalogPage() {
       setData(result);
     } catch (requestError) {
       if (requestError.code === 'ERR_CANCELED') return;
-      if (requestError.response?.status === 404 && !hasCachedData) {
+      if (requestError.response?.status === 404) {
         window.location.replace(backendUrl(`${pathname}${search}${hash}`));
         return;
       }
