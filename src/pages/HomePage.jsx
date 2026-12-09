@@ -120,7 +120,7 @@ export default function HomePage() {
         )}
 
         {universes.map((universe, index) => {
-          const products = data.editorials?.[universe.slug] ?? [];
+          const products = data?.editorials?.[universe.slug] ?? [];
           if (!products.length) return null;
           return (
             <ProductSection
