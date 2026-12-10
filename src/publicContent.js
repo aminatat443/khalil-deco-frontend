@@ -53,6 +53,7 @@ export function getCachedCatalog(slug, content, searchKey = '') {
       price: product.price,
       oldPrice: product.oldPrice,
       image: product.favoriteImage,
+      inStock: product.inStock,
       rating: content.products[product.slug]?.rating ?? 0,
       reviewCount: content.products[product.slug]?.reviewCount ?? 0,
     }));
@@ -127,6 +128,7 @@ export function getCachedSearch(searchKey, content) {
       price: product.price,
       oldPrice: product.oldPrice,
       image: product.favoriteImage,
+      inStock: product.inStock,
       rating: content.products[product.slug]?.rating ?? 0,
       reviewCount: content.products[product.slug]?.reviewCount ?? 0,
     })),
